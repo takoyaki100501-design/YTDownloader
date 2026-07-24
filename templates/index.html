@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="id" data-theme="{{ config.theme }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YTDownloader Pro v5.0</title>
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='img/icon-512.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26">
+        <path d="M16 3 L16 20 M9 13 L16 20 L23 13" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6 25 h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="brand-name">YTDownloader<em>Pro</em></span>
+  </div>
+  <div class="topbar-actions">
+    <button id="historyBtn" class="icon-btn" title="Riwayat" aria-label="Riwayat">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </button>
+    <button id="settingsBtn" class="icon-btn" title="Pengaturan" aria-label="Pengaturan">
+      <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="themeToggle" class="icon-btn" title="Ganti tema" aria-label="Ganti tema">
+      <svg id="themeIconSun" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2" fill="none"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></g></svg>
+      <svg id="themeIconMoon" viewBox="0 0 24 24" width="20" height="20" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="app-shell">
+
+  <section class="hero">
+    <h1>Unduh video &amp; audio dari mana saja.</h1>
+    <p>Tempel tautan video atau playlist — YouTube, TikTok, Instagram, Facebook, X/Twitter, Vimeo, dan lainnya — pilih kualitas, dan simpan langsung ke perangkatmu.</p>
+  </section>
+
+  <section class="url-card">
+    <div class="url-input-row">
+      <span class="url-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 15l6-6M8 12l-2.3 2.3a3.5 3.5 0 0 0 5 5L13 17M16 12l2.3-2.3a3.5 3.5 0 0 0-5-5L11 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <input type="text" id="urlInput" inputmode="url" placeholder="Tempel URL video di sini…" autocomplete="off" spellcheck="false">
+      <button id="clearUrlBtn" class="clear-btn" style="display:none" aria-label="Hapus">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="pasteBtn" class="paste-btn">Tempel</button>
+    </div>
+    <button id="analyzeBtn" class="primary-btn">Analisis</button>
+  </section>
+
+  <section id="analyzeProgress" class="progress-inline" hidden>
+    <div class="progress-track"><div class="progress-fill" id="analyzeFill"></div></div>
+    <span id="analyzeStatus">Menganalisis…</span>
+  </section>
+
+  <section id="errorBox" class="error-box" hidden>
+    <p id="errorMessage"></p>
+    <button id="retryBtn" class="secondary-btn">Coba Lagi</button>
+  </section>
+
+  <section id="videoInfoCard" class="video-info-card" hidden>
+    <div class="thumb-wrap">
+      <img id="videoThumb" alt="Thumbnail video">
+      <span id="videoDuration" class="duration-badge"></span>
+    </div>
+    <div class="video-meta">
+      <h2 id="videoTitle"></h2>
+      <p id="videoChannel"></p>
+    </div>
+  </section>
+
+  <!-- Playlist mode: shown instead of videoInfoCard/formatSection when the
+       analyzed URL turns out to be a playlist -->
+  <section id="playlistCard" class="playlist-card" hidden>
+    <div class="playlist-header">
+      <h2 id="playlistTitle"></h2>
+      <p id="playlistCount"></p>
+    </div>
+
+    <div class="playlist-toolbar">
+      <button id="selectAllBtn" class="chip-btn">Pilih Semua</button>
+      <button id="selectNoneBtn" class="chip-btn">Batal Pilih</button>
+    </div>
+
+    <div id="playlistEntries" class="playlist-entries"></div>
+
+    <div class="options-section" style="margin-top:16px;">
+      <label class="field-label" for="playlistQuality">Kualitas video</label>
+      <select id="playlistQuality" class="select-input">
+        <option value="best">Terbaik yang tersedia</option>
+        <option value="2160">2160p (4K)</option>
+        <option value="1440">1440p (2K)</option>
+        <option value="1080">1080p</option>
+        <option value="720">720p</option>
+        <option value="480">480p</option>
+        <option value="360">360p</option>
+      </select>
+
+      <div class="toggle-row">
+        <span>Audio saja (MP3)</span>
+        <label class="switch"><input type="checkbox" id="playlistAudioOnly"><span class="slider"></span></label>
+      </div>
+
+      <button id="downloadPlaylistBtn" class="primary-btn" disabled>Download Playlist</button>
+      <p class="field-hint" id="ffmpegWarningPlaylist" hidden>⚠ ffmpeg tidak terdeteksi di server — resolusi tinggi & audio-only mungkin tidak tersedia atau tidak bisa digabung.</p>
+    </div>
+  </section>
+
+  <!-- Playlist batch download progress -->
+  <section id="playlistProgress" class="progress-card" hidden>
+    <p class="progress-status">Mengunduh playlist… <span id="plCurrentIndex"></span></p>
+    <p id="plCurrentTitle" class="field-hint"></p>
+    <div class="progress-track"><div class="progress-fill" id="plItemFill"></div></div>
+    <div class="progress-stats">
+      <span id="plItemPercent">0%</span>
+      <span id="plSpeed"></span>
+      <span id="plEta"></span>
+    </div>
+    <div id="plItemsList" class="playlist-items-list"></div>
+    <button id="cancelPlaylistBtn" class="secondary-btn" style="margin-top:12px;width:100%;">Batalkan</button>
+  </section>
+
+  <section id="playlistCompleteCard" class="complete-card" hidden>
+    <span class="check-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12.5l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <p id="plCompleteSummary"></p>
+    <div class="complete-actions">
+      <button id="plOpenFolderBtn" class="secondary-btn">Buka Folder</button>
+      <button id="plNewDownloadBtn" class="secondary-btn">Download Baru</button>
+    </div>
+  </section>
+
+  <section id="formatSection" class="format-section" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="combined">Video + Audio</button>
+      <button class="tab" data-tab="video_only">Video Saja</button>
+      <button class="tab" data-tab="audio_only">Audio Saja</button>
+    </div>
+
+    <div id="extChips" class="ext-chips"></div>
+    <div id="formatList" class="format-list"></div>
+  </section>
+
+  <section id="optionsSection" class="options-section" hidden>
+    <label class="field-label" for="filenameInput">Nama file</label>
+    <input type="text" id="filenameInput" placeholder="Nama file (opsional)">
+
+    <div class="toggle-row">
+      <span>Auto nomor urut (001_)</span>
+      <label class="switch"><input type="checkbox" id="autoNumberToggle"><span class="slider"></span></label>
+    </div>
+    <div class="toggle-row">
+      <span>Auto folder per channel</span>
+      <label class="switch"><input type="checkbox" id="autoFolderToggle"><span class="slider"></span></label>
+    </div>
+
+    <div class="toggle-row" id="subtitleRow">
+      <span>Sertakan subtitle (.srt)</span>
+      <label class="switch"><input type="checkbox" id="subtitleToggle"><span class="slider"></span></label>
+    </div>
+
+    <div id="audioFormatRow" hidden>
+      <label class="field-label" for="audioFormatSelect">Konversi audio ke</label>
+      <select id="audioFormatSelect" class="select-input">
+        <option value="">Format asli</option>
+        <option value="mp3">MP3</option>
+        <option value="m4a">M4A</option>
+        <option value="opus">Opus</option>
+        <option value="wav">WAV</option>
+      </select>
+    </div>
+
+    <p class="field-hint" id="ffmpegWarning" hidden>⚠ ffmpeg tidak terdeteksi di server — sebagian resolusi (hasil gabungan) & konversi format mungkin tidak berfungsi.</p>
+
+    <button id="downloadBtn" class="primary-btn" disabled>Unduh</button>
+  </section>
+
+  <section id="downloadProgress" class="progress-card" hidden>
+    <p class="progress-status">Mengunduh…</p>
+    <div class="progress-track"><div class="progress-fill" id="downloadFill"></div></div>
+    <div class="progress-stats">
+      <span id="downloadPercent">0%</span>
+      <span id="downloadSpeed"></span>
+      <span id="downloadEta"></span>
+    </div>
+    <button id="cancelDownloadBtn" class="secondary-btn" style="margin-top:12px;width:100%;">Batalkan</button>
+  </section>
+
+  <section id="completeCard" class="complete-card" hidden>
+    <span class="check-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12.5l3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <p id="completeFilename"></p>
+    <div class="complete-actions">
+      <button id="saveDeviceBtn" class="primary-btn">Simpan ke Perangkat</button>
+      <button id="openFolderBtn" class="secondary-btn">Buka Folder</button>
+      <button id="newDownloadBtn" class="secondary-btn">Download Baru</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- History Modal -->
+<div id="historyModal" class="modal" hidden>
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Riwayat</h3><button class="modal-close" data-close="historyModal">&times;</button></div>
+    <div id="historyList" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div id="settingsModal" class="modal" hidden>
+  <div class="modal-panel">
+    <div class="modal-header"><h3>Pengaturan</h3><button class="modal-close" data-close="settingsModal">&times;</button></div>
+    <div class="modal-body">
+      <div class="toggle-row">
+        <span>Buka folder otomatis setelah selesai</span>
+        <label class="switch"><input type="checkbox" id="cfgAutoOpenFolder"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span>Buka browser otomatis saat start</span>
+        <label class="switch"><input type="checkbox" id="cfgAutoOpenBrowser"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span>Auto nomor urut</span>
+        <label class="switch"><input type="checkbox" id="cfgAutoNumbering"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <span>Auto folder per channel</span>
+        <label class="switch"><input type="checkbox" id="cfgAutoFolder"><span class="slider"></span></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="app-footer">YTDownloader Pro v5.0</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

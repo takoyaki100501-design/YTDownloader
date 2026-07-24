@@ -1,0 +1,17 @@
+[Unit]
+Description=YTDownloader Pro v5.0 (Gunicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/ytdownloader-pro
+Environment="PORT=5000"
+Environment="HOST=127.0.0.1"
+ExecStart=/opt/ytdownloader-pro/venv/bin/gunicorn --bind 127.0.0.1:5000 --workers 3 --threads 4 --timeout 3600 wsgi:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

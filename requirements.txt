@@ -1,0 +1,6 @@
+Flask>=3.0.0
+flask-cors>=4.0.0
+yt-dlp>=2024.8.6
+gunicorn>=22.0.0; sys_platform != "win32"
+pywin32; sys_platform == "win32"
+winshell; sys_platform == "win32"
